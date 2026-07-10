@@ -1,0 +1,376 @@
+/* --- Global Styles & Modern Core Variables --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+:root {
+    /* Dynamic Cyberpunk-inspired dark theme palette */
+    --bg-dark: #0f172a;         /* Deep slate midnight blue */
+    --card-bg: #1e293b;         /* Lighter slate for containers */
+    --text-main: #f8fafc;       /* Clean crisp off-white */
+    --text-muted: #94a3b8;      /* Soft gray for descriptions */
+    
+    /* Vibrant linear gradient combinations */
+    --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%); /* Indigo to Pink */
+    --accent-glow: #a855f7;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* --- Entry Animations (Keyframes) --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- Glowing Navigation Bar --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 10%;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(12px); /* Premium blurry glass effect */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 800;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; /* Makes logo gradient colored */
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin-left: 2rem;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    position: relative;
+    padding: 0.5rem 0;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: #fff;
+}
+
+/* Animated underline effect on hover */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background: var(--primary-gradient);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after, .nav-links a.active::after {
+    width: 100%;
+}
+
+/* --- Hero Section Styling (Homepage) --- */
+.hero-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5rem 10%;
+    flex: 1;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.hero-content {
+    flex: 1;
+    padding-right: 4rem;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.highlight {
+    background: var(--primary-gradient);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientShift 6s ease infinite; /* Color changing animation */
+}
+
+.subtitle {
+    font-size: 1.4rem;
+    color: #cbd5e1;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+}
+
+.bio {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    color: var(--text-muted);
+}
+
+/* Premium Gradient Button with Scale Hover Animation */
+.cta-btn, .submit-btn, #add-task-btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    background: var(--primary-gradient);
+    background-size: 200% auto;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cta-btn:hover, .submit-btn:hover, #add-task-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 8px 25px rgba(168, 85, 247, 0.6);
+    background-position: right center;
+}
+
+/* Profile Image Glowing Container */
+.hero-image {
+    position: relative;
+}
+
+.hero-image::before {
+    content: '';
+    position: absolute;
+    top: -10px; left: -10px; right: -10px; bottom: -10px;
+    background: var(--primary-gradient);
+    border-radius: 16px;
+    z-index: -1;
+    filter: blur(15px); /* Soft colorful glow behind your image */
+    opacity: 0.6;
+}
+
+.hero-image img {
+    max-width: 320px;
+    border-radius: 12px;
+    display: block;
+}
+
+/* --- About Me Page Dashboard Design --- */
+.about-container {
+    padding: 4rem 10%;
+    flex: 1;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.about-intro h2, .education-section h3, .projects-intro h2, .multimedia-section h3, .planner-card h2, .contact-card h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.5px;
+}
+
+/* Dark Mode Table Layout */
+.edu-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.edu-table th, .edu-table td {
+    padding: 1.2rem;
+    text-align: left;
+}
+
+.edu-table th {
+    background: rgba(255, 255, 255, 0.03);
+    color: white;
+    font-weight: 700;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.edu-table td {
+    color: var(--text-muted);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Glassmorphic Grid Cards */
+.skills-hobbies-grid, .projects-grid {
+    display: flex;
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.skills-box, .hobbies-box, .project-card, .planner-card, .contact-card, .multimedia-section {
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 2.5rem;
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skills-box h3, .hobbies-box h3 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    color: white;
+}
+
+.skills-box ul, .hobbies-box ul {
+    list-style: none;
+    line-height: 2;
+    color: var(--text-muted);
+}
+
+.skills-box ul li::before, .hobbies-box ul li::before {
+    content: "⚡ "; /* Trendy developer accent list bullet points */
+}
+
+/* --- Projects Page Upgrades --- */
+.projects-container { padding: 4rem 10%; flex: 1; animation: fadeInUp 0.8s ease-out; }
+.projects-grid { flex-wrap: wrap; }
+
+.project-card {
+    flex: 1;
+    min-width: 300px;
+    padding: 0; /* Clear container padding to style images cleanly */
+    overflow: hidden;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    border-color: rgba(168, 85, 247, 0.4);
+}
+
+.project-info { padding: 2rem; }
+.project-info h3 { margin-bottom: 0.5rem; font-size: 1.4rem; }
+.project-info p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.5rem; }
+.project-link { color: #a855f7; text-decoration: none; font-weight: 700; }
+
+/* --- Academic Planner & Contact Forms UI styling --- */
+.planner-container, .contact-container { padding: 4rem 10%; flex: 1; display: flex; justify-content: center; animation: fadeInUp 0.8s ease-out; }
+.planner-card, .contact-card { width: 100%; max-width: 650px; }
+
+.form-control { margin-bottom: 1.5rem; }
+.form-control label { display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.9rem; color: var(--text-muted); }
+
+.form-control input, .form-control textarea, #task-input {
+    width: 100%;
+    padding: 0.8rem 1.2rem;
+    background: #0f172a;
+    border: 2px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    color: white;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-control input:focus, .form-control textarea:focus, #task-input:focus {
+    border-color: #6366f1;
+    outline: none;
+}
+
+/* Task Elements Injection Styles */
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: #0f172a;
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    border-left: 4px solid #6366f1;
+}
+
+.task-item.completed { border-left-color: #22c55e; opacity: 0.5; }
+.task-item.completed .task-text { text-decoration: line-through; }
+.task-actions { display: flex; gap: 0.5rem; }
+.complete-btn, .delete-btn { padding: 0.4rem 0.8rem; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; }
+.complete-btn { background: rgba(34, 197, 94, 0.1); color: #22c55e; }
+.delete-btn { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+
+/* --- Footer Area --- */
+footer {
+    text-align: center;
+    padding: 2rem;
+    background: rgba(15, 23, 42, 0.9);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* --- Media Queries (Responsiveness) --- */
+@media (max-width: 768px) {
+    .navbar, .hero-container, .skills-hobbies-grid, .projects-grid {
+        flex-direction: column;
+        text-align: center;
+    }
+    .nav-links { margin-top: 1.5rem; }
+    .nav-links li { margin: 0 1rem; }
+    .hero-content { padding-right: 0; margin-bottom: 3rem; }
+    .hero-image img { max-width: 260px; margin: 0 auto; }
+}
+
+
+
+/* Constrain your project images cleanly */
+.hero-image img, 
+.section img {
+    width: 100%;
+    max-width: 400px; /* Adjust this number to make it the exact size you want */
+    height: 250px;    /* Gives it a nice, uniform landscape height */
+    object-fit: cover; /* This makes sure the image scales perfectly without looking squished */
+    border-radius: 8px; /* Adds a clean curved edge to match your modern boxes */
+}
+
+
+.project-card img {
+    width: 100%;
+    max-width: 420px; 
+    height: 240px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+

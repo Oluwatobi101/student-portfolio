@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Planner | Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">Portfolio.</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Me</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="planner.html" class="active">Planner</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="planner-container">
+        
+        <section class="planner-card">
+            <h2>Academic Task Planner</h2>
+            <p class="planner-sub">Stay organized by tracking your assignments, study sessions, and project deadlines.</p>
+            
+            <div class="input-group">
+                <input type="text" id="task-input" placeholder="Enter a new academic task (e.g., Study for COS 106 test)...">
+                <button id="add-task-btn">Add Task</button>
+            </div>
+
+            <ul id="task-list" class="task-list">
+                </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Lawal Oluwatobi | COS 106 Assessment Project</p>
+    </footer>
+
+    <script src="js/planner.js"></script>
+</body>
+</html>
